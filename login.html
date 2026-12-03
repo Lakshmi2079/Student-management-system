@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ title }}</h2>
+<form method="post">
+  <input type="hidden" name="token" value="{{ session.token }}">
+  <p><input name="username" placeholder="Username" required></p>
+  <p><input name="password" type="password" placeholder="Password" required></p>
+  <button>{{ button }}</button>
+</form>
+{% endblock %}

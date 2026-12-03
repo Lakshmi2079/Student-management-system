@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<form method="get">
+  <input name="q" value="{{ q }}" placeholder="Search by name or roll no">
+  <button>Search</button>
+</form>
+<table>
+  <tr><th>Roll No</th><th>Name</th><th>Branch</th><th>Marks</th><th>Actions</th></tr>
+  {% for s in students %}
+  <tr>
+    <td>{{ s.roll_no }}</td><td>{{ s.name }}</td><td>{{ s.branch }}</td><td>{{ s.marks }}</td>
+    <td>
+      <a href="{{ url_for('edit', student_id=s.id) }}">Edit</a>
+      <form class="inline" method="post" action="{{ url_for('delete', student_id=s.id) }}"
+            onsubmit="return confirm('Delete this student?')">
+        <input type="hidden" name="token" value="{{ session.token }}">
+        <button>Delete</button>
+      </form>
+    </td>
+  </tr>
+  {% else %}
+  <tr><td colspan="5">No students found.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

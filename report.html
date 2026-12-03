@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Marks report</h2>
+<p>Total students: {{ summary.total }}</p>
+<p>Average marks: {{ summary.average if summary.total else "-" }}</p>
+<p>Highest marks: {{ summary.highest if summary.total else "-" }}</p>
+<p>Passed (35 or above): {{ summary.passed or 0 }}</p>
+<table>
+  <tr><th>Branch</th><th>Students</th><th>Average</th></tr>
+  {% for b in branches %}<tr><td>{{ b.branch }}</td><td>{{ b.total }}</td><td>{{ b.average }}</td></tr>{% endfor %}
+</table>
+{% endblock %}

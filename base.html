@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Management System</title>
+  <style>
+    body { font-family: sans-serif; max-width: 800px; margin: auto; padding: 16px; }
+    nav { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+    table { border-collapse: collapse; width: 100%; margin-top: 12px; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+    input, button { padding: 8px; margin: 4px 0; }
+    form.inline { display: inline; }
+    .msg { background: #fff3cd; padding: 8px; }
+  </style>
+</head>
+<body>
+  <h1>Student Management System</h1>
+  {% if session.user %}
+  <nav>
+    <a href="{{ url_for('index') }}">Students</a>
+    <a href="{{ url_for('add') }}">Add student</a>
+    <a href="{{ url_for('report') }}">Marks report</a>
+    <form class="inline" method="post" action="{{ url_for('logout') }}">
+      <input type="hidden" name="token" value="{{ session.token }}">
+      <button>Logout</button>
+    </form>
+  </nav>
+  {% endif %}
+  {% for message in get_flashed_messages() %}<p class="msg">{{ message }}</p>{% endfor %}
+  {% block content %}{% endblock %}
+</body>
+</html>
